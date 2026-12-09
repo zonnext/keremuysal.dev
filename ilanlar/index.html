@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Araç İlanları — Kolay Karşılaştırma</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Araç İlanları</h1>
+        <p class="subtitle">Motor, vites ve boya/değişen durumuna göre sadeleştirilmiş liste</p>
+      </div>
+      <div class="stats-pill" id="statsPill">0 İlan</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters-card" aria-label="Filtreler">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Vites Tipi</span>
+          <div class="pill-group" id="transmissionFilters">
+            <button type="button" class="pill active" data-value="all">Tümü</button>
+            <button type="button" class="pill" data-value="Otomatik">Otomatik</button>
+            <button type="button" class="pill" data-value="Yarı Otomatik">Yarı Otomatik</button>
+            <button type="button" class="pill" data-value="Manuel">Manuel</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Boya / Hasar Durumu</span>
+          <div class="pill-group" id="paintFilters">
+            <button type="button" class="pill active" data-value="all">Tümü</button>
+            <button type="button" class="pill" data-value="clean">Sadece Boyasız / Hatasız</button>
+            <button type="button" class="pill" data-value="painted">Boyalı / Lokal Boyalı</button>
+            <button type="button" class="pill" data-value="replaced">Değişenli</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Motor</span>
+          <div class="pill-group" id="engineFilters">
+            <button type="button" class="pill active" data-value="all">Tümü</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Yakıt</span>
+          <div class="pill-group" id="fuelFilters">
+            <button type="button" class="pill active" data-value="all">Tümü</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-bottom">
+        <div class="filter-group search-group">
+          <label class="filter-label" for="searchInput">Ara (Marka, model, şehir, not...)</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="text-input"
+            placeholder="Örn: Corolla, İstanbul, 1.5 dCi..."
+          />
+        </div>
+
+        <div class="filter-group sort-group">
+          <label class="filter-label" for="sortSelect">Sıralama</label>
+          <select id="sortSelect" class="select-input">
+            <option value="default">Eklenme Sırası</option>
+            <option value="price-asc">Fiyat: En Düşükten Yükseğe</option>
+            <option value="price-desc">Fiyat: En Yüksekten Düşüğe</option>
+            <option value="km-asc">Kilometre: En Azdan Çoğa</option>
+            <option value="year-desc">Yıl: En Yeniden Eskiye</option>
+          </select>
+        </div>
+
+        <div class="filter-group fav-toggle-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="onlyFavorites" />
+            <span>Sadece Beğendiklerim</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="carsGrid" class="cars-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🚗</div>
+      <h2 id="emptyTitle">Henüz ilan eklenmedi</h2>
+      <p id="emptyDesc">İlan bilgilerini paylaştığında araçlar motor, vites ve boya durumuna göre burada listelenecek.</p>
+    </div>
+  </main>
+
+  <div id="lightboxModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Fotoğraf Önizleme">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Önceki fotoğraf">‹</button>
+    <img id="lightboxImg" src="" alt="Araç fotoğrafı" />
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Sonraki fotoğraf">›</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
